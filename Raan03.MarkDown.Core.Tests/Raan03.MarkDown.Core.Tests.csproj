@@ -1,0 +1,23 @@
+﻿<Project Sdk="MSTest.Sdk/4.5.2">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="files\sample.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="files\sample.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Raan03.MarkDown.Core\Raan03.MarkDown.Core.csproj" />
+  </ItemGroup>
+
+</Project>

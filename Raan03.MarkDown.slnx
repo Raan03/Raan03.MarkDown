@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Raan03.MarkDown.Core.Tests/Raan03.MarkDown.Core.Tests.csproj" />
+  <Project Path="Raan03.MarkDown.Core/Raan03.MarkDown.Core.csproj" />
+</Solution>

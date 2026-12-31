@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>Raan03.MarkDown.Core</Title>
+    <Authors>Raan03</Authors>
+    <Company>Raan IT BV</Company>
+    <Description>I created this project because I did not find an easy to use mark down splitter for C#.</Description>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <PackageReadmeFile>Documentation.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="Documentation.md" Pack="true" PackagePath="\"/>
+  </ItemGroup>
+</Project>
