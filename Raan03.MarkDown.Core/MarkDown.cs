@@ -1,10 +1,17 @@
-﻿namespace Raan03.MarkDown.Core
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Raan03.MarkDown.Core
 {
     public class MarkDownSectionModel
     {
         public string Section { get; set; } = string.Empty;
         public string Content { get; set; } = string.Empty;
-        public IEnumerable<MarkDownSectionModel> Children { get; set; } = [];
+        public IEnumerable<MarkDownSectionModel> Children { get; set; } = new List<MarkDownSectionModel>();
     }
 
     public class MarkDown : IDisposable
@@ -21,12 +28,12 @@
             _filePath = filePath;
         }
 
-        public async Task<MarkDownSectionModel?> SplitAsync(CancellationToken cancellationToken = default)
+        public async Task<MarkDownSectionModel> SplitAsync(CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
             var contents = await ReadFileAsync(_filePath, cancellationToken);
-            var contentsArray = contents.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
+            var contentsArray = contents.Split(new string[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
 
             const string poundSign = "# ";
             var rootTitleIndex = Array.FindIndex(contentsArray, d => d.StartsWith(poundSign, StringComparison.Ordinal));
@@ -38,7 +45,7 @@
 
             var root = new MarkDownSectionModel
             {
-                Section = contentsArray[rootTitleIndex][poundSign.Length..]
+                Section = contentsArray[rootTitleIndex].Substring(poundSign.Length)
             };
 
             var remainingArray = contentsArray.Skip(rootTitleIndex + 1).ToList();
@@ -94,7 +101,7 @@
 
                 var model = new MarkDownSectionModel
                 {
-                    Section = contentsArray[titleIndex][poundSign.Length..],
+                    Section = contentsArray[titleIndex].Substring(poundSign.Length),
                     Content = CleanUpText(string.Join(Environment.NewLine, directContent))
                 };
 
@@ -139,8 +146,10 @@
 
             try
             {
-                using var reader = new StreamReader(File.OpenRead(filePath));
-                return await reader.ReadToEndAsync(cancellationToken);
+                using (var reader = new StreamReader(File.OpenRead(filePath)))
+                {
+                    return await reader.ReadToEndAsync();
+                }
             }
             catch
             {

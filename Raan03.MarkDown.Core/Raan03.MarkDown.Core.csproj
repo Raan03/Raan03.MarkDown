@@ -1,9 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+    <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;netstandard2.0</TargetFrameworks>
+    <ImplicitUsings>disable</ImplicitUsings>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Title>Raan03.MarkDown.Core</Title>
     <Authors>Raan03</Authors>
@@ -11,9 +10,14 @@
     <Description>I created this project because I did not find an easy to use mark down splitter for C#.</Description>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <PackageReadmeFile>Documentation.md</PackageReadmeFile>
+    <PackageTags>md, markdown</PackageTags>
+    <RepositoryUrl>https://github.com/Raan03/Raan03.MarkDown</RepositoryUrl>
+    <Copyright>Copyright 2026 - Raan03</Copyright>
+    <Version>1.0.1</Version>
+    <PackageReleaseNotes>Made available to all supported .net core frameworks</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="Documentation.md" Pack="true" PackagePath="\"/>
+    <None Include="Documentation.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>
