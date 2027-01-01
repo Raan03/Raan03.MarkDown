@@ -13,8 +13,8 @@
     <PackageTags>md, markdown</PackageTags>
     <RepositoryUrl>https://github.com/Raan03/Raan03.MarkDown</RepositoryUrl>
     <Copyright>Copyright 2026 - Raan03</Copyright>
-    <Version>1.0.1</Version>
-    <PackageReleaseNotes>Made available to all supported .net core frameworks</PackageReleaseNotes>
+    <Version>1.1</Version>
+    <PackageReleaseNotes>Added a flatten child feature</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,6 +13,19 @@ namespace Raan03.MarkDown.Core
         public string Section { get; set; } = string.Empty;
         public string Content { get; set; } = string.Empty;
         public IEnumerable<MarkDownSectionModel> Children { get; set; } = new List<MarkDownSectionModel>();
+
+        public IEnumerable<MarkDownSectionModel> FlattenChildren()
+        {
+            var children = new List<MarkDownSectionModel>();
+
+            foreach(var child in Children)
+            {
+                children.Add(child);
+                children.AddRange(child.FlattenChildren());
+            }
+
+            return children;
+        }
     }
 
     public class MarkDown : IDisposable

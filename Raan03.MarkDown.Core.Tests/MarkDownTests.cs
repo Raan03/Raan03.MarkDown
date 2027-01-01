@@ -49,6 +49,23 @@
         }
 
         [TestMethod]
+        [DataRow(new object[] { "# Title\n## Child\nBody", 1 } )]
+        [DataRow(new object[] { "# Title\n## Child\n### Body", 2 })]
+        [DataRow(new object[] { "# Title\n## Child\n### Body\n## Child2\n### Body 2", 4})]
+        public async Task FlattenChildren_SuppliedSampleMd_ReturnsAllContent(string markdownText, int expectedNodes)
+        {
+            await WithTempMarkdownFileAsync(markdownText, async filePath =>
+            {
+                using var markdown = new MarkDown(filePath);
+
+                var split = await markdown.SplitAsync(cancellationToken: TestContext.CancellationToken);
+                var flattened = split.FlattenChildren();
+
+                Assert.HasCount(expectedNodes, flattened);
+            });
+        }
+
+        [TestMethod]
         [DataRow("# Title\n## Child\nBody")]
         [DataRow("# Title\r## Child\rBody")]
         [DataRow("# Title\r\n## Child\r\nBody")]
